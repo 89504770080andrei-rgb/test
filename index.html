@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тесты для 2 класса</title>
+  <style>
+    :root {
+      --bg-blue: #1565C0;
+      --bg-blue-dark: #0D47A1;
+      --bg-blue-light: #1E88E5;
+      --card-bg: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+      --accent: #1976D2;
+      --accent-hover: #115293;
+      --success: #2E7D32;
+      --success-bg: #E8F5E9;
+      --danger: #C62828;
+      --danger-bg: #FFEBEE;
+      --border: #E5E7EB;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--bg-blue-light) 0%, var(--bg-blue) 55%, var(--bg-blue-dark) 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 48px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .header {
+      text-align: center;
+      color: #FFFFFF;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Главное меню */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-btn {
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 16px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--bg-blue-dark);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-btn:hover {
+      background: #EFF6FF;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .menu-btn.stats-btn {
+      grid-column: 1 / -1;
+      background: var(--bg-blue);
+      color: #FFFFFF;
+      border-color: var(--bg-blue);
+    }
+
+    .menu-btn.stats-btn:hover {
+      background: var(--bg-blue-dark);
+    }
+
+    /* Навигация */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #E5E7EB;
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: #D1D5DB;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover {
+      background: #991B1B;
+    }
+
+    /* Сетка вариантов */
+    .variants-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
+    }
+
+    .variant-btn {
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .variant-btn:hover {
+      border-color: var(--accent);
+      background: #EFF6FF;
+    }
+
+    .variant-btn.passed {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .variant-btn.failed {
+      border-color: #EF9A9A;
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .variant-score {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+
+    /* Прохождение теста */
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 10%;
+      transition: width 0.25s ease;
+    }
+
+    .question-meta {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .question-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: #EFF6FF;
+    }
+
+    .option-btn.selected-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .option-btn.selected-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    /* Статистика */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-box .label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-box .val {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--bg-blue-dark);
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .history-table th, .history-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .badge-pass {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-fail {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Модальное окно результата */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 71, 161, 0.55);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-status {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin: 8px 0 14px;
+    }
+
+    .modal-status.pass { color: var(--success); }
+    .modal-status.fail { color: var(--danger); }
+
+    .result-details {
+      background: #F8FAFC;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .tg-status {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      min-height: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <h1>Тесты для 2 класса</h1>
+      <p>4 предмета • 40 вариантов • по 10 вопросов</p>
+    </div>
+
+    <!-- Экран 1: Главное меню -->
+    <div id="screen-menu" class="card">
+      <div class="menu-grid">
+        <button class="menu-btn" onclick="openSubject('russian')">Русский язык</button>
+        <button class="menu-btn" onclick="openSubject('literature')">Литература</button>
+        <button class="menu-btn" onclick="openSubject('math')">Математика</button>
+        <button class="menu-btn" onclick="openSubject('world')">Окружающий мир</button>
+        <button class="menu-btn stats-btn" onclick="openStats()">Статистика</button>
+      </div>
+    </div>
+
+    <!-- Экран 2: Выбор варианта -->
+    <div id="screen-variants" class="card hidden">
+      <div class="top-bar">
+        <h2 id="variants-title">Предмет</h2>
+        <button class="btn btn-secondary" onclick="showScreen('menu')">← На главную</button>
+      </div>
+      <div id="variants-grid" class="variants-grid"></div>
+    </div>
+
+    <!-- Экран 3: Прохождение теста -->
+    <div id="screen-quiz" class="card hidden">
+      <div class="top-bar">
+        <span id="quiz-title" style="font-weight:700; color:#0D47A1;"></span>
+        <button class="btn btn-secondary" onclick="exitQuiz()">Выйти</button>
+      </div>
+      <div class="progress-wrap">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div id="question-meta" class="question-meta">Вопрос 1 из 10</div>
+      <div id="question-text" class="question-text"></div>
+      <div id="options-list" class="options-list"></div>
+    </div>
+
+    <!-- Экран 4: Статистика -->
+    <div id="screen-stats" class="card hidden">
+      <div class="top-bar">
+        <h2>Статистика</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-danger" onclick="clearStats()">Сбросить</button>
+          <button class="btn btn-secondary" onclick="showScreen('menu')">← На главную</button>
+        </div>
+      </div>
+      <div id="stats-summary" class="stats-grid"></div>
+      <h3 style="margin-bottom:10px;">Последние попытки</h3>
+      <div style="overflow-x:auto;">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Предмет</th>
+              <th>Вариант</th>
+              <th>Результат</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="stats-history"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Окно результата -->
+  <div id="result-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="color:#6B7280; font-size:0.95rem;">Результат теста</div>
+      <div id="modal-status" class="modal-status">Сдал</div>
+      <div id="result-details" class="result-details"></div>
+      <div id="tg-status" class="tg-status"></div>
+      <div class="modal-actions">
+        <button id="btn-retry-wrong" class="btn btn-primary hidden" onclick="startRetryWrong()">Повторить (ошибочные вопросы)</button>
+        <button class="btn btn-secondary" onclick="closeModalAndBack()">К списку вариантов</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== НАСТРОЙКИ почта =====
+    const TELEGRAM_BOT_TOKEN = "9161083118:AAFVjXdTe3oGT4m45uyivK2-X-sdFRqCxHs".trim();
+    const TELEGRAM_CHAT_ID = "@andrei_b88".trim();
+
+    const SUBJECT_NAMES = {
+      russian: "Русский язык",
+      literature: "Литература",
+      math: "Математика",
+      world: "Окружающий мир"
+    };
+
+    // ===== ХРАНИЛИЩЕ СТАТИСТИКИ =====
+    const STORAGE_KEY = "tests_2_class_stats_v1";
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { best: {}, history: [] };
+      } catch (e) {
+        return { best: {}, history: [] };
+      }
+    }
+
+    function saveStats(stats) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch (e) {}
+    }
+
+    // ===== ДАННЫЕ: МАТЕМАТИКА (40 вариантов × 10 вопросов) =====
+    // Детерминированный генератор, создающий ровно 40 уникальных вариантов
+    // по программе 2 класса: сложение/вычитание 2- и 3-значных, простое умножение и деление
+    function seededRand(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function () {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function makeNumericOptions(correct, rng, step = 1) {
+      const set = new Set([correct]);
+      const offsets = [-3, -2, -1, 1, 2, 3, -10, 10, -5, 5];
+      while (set.size < 4) {
+        const off = offsets[Math.floor(rng() * offsets.length)] * step;
+        const val = correct + off;
+        if (val >= 0 && val !== correct) set.add(val);
+      }
+      const arr = Array.from(set).sort(() => rng() - 0.5);
+      return { options: arr.map(String), answer: arr.indexOf(correct) };
+    }
+
+    function generateMathVariants() {
+      const variants = [];
+      for (let v = 1; v <= 40; v++) {
+        const rng = seededRand(1000 + v * 73);
+        const questions = [];
+
+        // 1-2: сложение двузначных
+        for (let i = 0; i < 2; i++) {
+          const a = 12 + Math.floor(rng() * 70);
+          const b = 11 + Math.floor(rng() * (99 - a));
+          const ans = a + b;
+          const opt = makeNumericOptions(ans, rng);
+          questions.push({ q: `Вычисли: ${a} + ${b} = ?`, ...opt });
+        }
+
+        // 3-4: вычитание двузначных
+        for (let i = 0; i < 2; i++) {
+          const a = 35 + Math.floor(rng() * 64);
+          const b = 11 + Math.floor(rng() * (a - 15));
+          const ans = a - b;
+          const opt = makeNumericOptions(ans, rng);
+          questions.push({ q: `Вычисли: ${a} − ${b} = ?`, ...opt });
+        }
+
+        // 5: сложение трёхзначных (круглые / простые)
+        {
+          const a = (1 + Math.floor(rng() * 4)) * 100 + Math.floor(rng() * 9) * 10;
+          const b = (1 + Math.floor(rng() * 4)) * 100 + Math.floor(rng() * 9) * 10;
+          const ans = a + b;
+          const opt = makeNumericOptions(ans, rng, 10);
+          questions.push({ q: `Вычисли: ${a} + ${b} = ?`, ...opt });
+        }
+
+        // 6: вычитание трёхзначных
+        {
+          const a = (4 + Math.floor(rng() * 5)) * 100 + Math.floor(rng() * 9) * 10;
+          const b = (1 + Math.floor(rng() * 3)) * 100 + Math.floor(rng() * 9) * 10;
+          const ans = a - b;
+          const opt = makeNumericOptions(ans, rng, 10);
+          questions.push({ q: `Вычисли: ${a} − ${b} = ?`, ...opt });
+        }
+
+        // 7-8: простое умножение однозначных (2..9)
+        for (let i = 0; i < 2; i++) {
+          const a = 2 + Math.floor(rng() * 7);
+          const b = 2 + Math.floor(rng() * 8);
+          const ans = a * b;
+          const opt = makeNumericOptions(ans, rng);
+          questions.push({ q: `Вычисли: ${a} × ${b} = ?`, ...opt });
+        }
+
+        // 9-10: деление на однозначное (без остатка)
+        for (let i = 0; i < 2; i++) {
+          const b = 2 + Math.floor(rng() * 7);
+          const ans = 2 + Math.floor(rng() * 8);
+          const a = b * ans;
+          const opt = makeNumericOptions(ans, rng);
+          questions.push({ q: `Вычисли: ${a} : ${b} = ?`, ...opt });
+        }
+
+        variants.push(questions);
+      }
+      return variants;
+    }
+
+    // ===== ДАННЫЕ: РУССКИЙ ЯЗЫК (40 вариантов × 10 вопросов) =====
+    // Банк вопросов по программе 2 класса (орфограммы, части речи, звуки, состав предложения)
+    const RUSSIAN_BANK = [
+      { q: "В каком слове пишется буква И (правило жи-ши)?", options: ["ж_раф", "ш_шка", "Оба варианта", "Ни в одном"], answer: 2 },
+      { q: "Какое слово написано правильно?", options: ["чаща", "чящя", "чяща", "чащя"], answer: 0 },
+      { q: "Какое слово относится к именам существительным?", options: ["бежит", "весёлый", "книга", "быстро"], answer: 2 },
+      { q: "Какое слово отвечает на вопрос «какой?»?", options: ["солнце", "светлый", "светит", "днём"], answer: 1 },
+      { q: "Какое слово является глаголом?", options: ["игра", "игрушка", "играть", "игровой"], answer: 2 },
+      { q: "Сколько слогов в слове «молоко»?", options: ["2", "3", "4", "1"], answer: 1 },
+      { q: "Какая буква всегда обозначает мягкий согласный звук?", options: ["ч", "ж", "ш", "ц"], answer: 0 },
+      { q: "Какая буква всегда обозначает твёрдый согласный звук?", options: ["й", "щ", "ж", "ч"], answer: 2 },
+      { q: "Какое слово пишется без мягкого знака?", options: ["доч_ка", "пень", "день", "конь"], answer: 0 },
+      { q: "Найди проверочное слово к слову «г_ра»:", options: ["горка", "горит", "гореть", "городок"], answer: 0 },
+      { q: "Какое слово является однокоренным к слову «лес»?", options: ["лиса", "лесник", "лестница", "лесть"], answer: 1 },
+      { q: "Укажи предложение с правильным написанием чу-щу:", options: ["чюдо", "щука", "щюка", "чюдный"], answer: 1 },
+      { q: "Что является подлежащим в предложении: «Кот спит на диване.»?", options: ["спит", "диване", "кот", "на"], answer: 2 },
+      { q: "Что является сказуемым в предложении: «Дети читают книгу.»?", options: ["дети", "читают", "книгу", "нет сказуемого"], answer: 1 },
+      { q: "В каком слове на конце парный согласный проверяется словом «дубы»?", options: ["зуб", "дуб", "суп", "гриб"], answer: 1 },
+      { q: "Какая часть речи обозначает действие предмета?", options: ["существительное", "прилагательное", "глагол", "предлог"], answer: 2 },
+      { q: "Какая часть речи обозначает признак предмета?", options: ["прилагательное", "глагол", "существительное", "союз"], answer: 0 },
+      { q: "Какое слово пишется с большой буквы?", options: ["город", "река", "Москва", "собака"], answer: 2 },
+      { q: "Как переносить слово «зайка»?", options: ["з-айка", "зай-ка", "за-йка", "не переносится"], answer: 1 },
+      { q: "Сколько звуков в слове «яма»?", options: ["2", "3", "4", "5"], answer: 2 },
+      { q: "Сколько букв в слове «конь»?", options: ["3", "4", "5", "2"], answer: 1 },
+      { q: "Сколько звуков в слове «конь»?", options: ["3", "4", "5", "2"], answer: 0 },
+      { q: "В каком слове пропущена буква А?", options: ["тр_ва", "д_ма", "к_за", "в_да"], answer: 0 },
+      { q: "В каком слове пропущена буква О?", options: ["с_ды", "м_ря", "д_жди", "Оба: моря и дожди"], answer: 3 },
+      { q: "Найди лишнее слово (не однокоренное):", options: ["вода", "водный", "водитель", "водичка"], answer: 2 },
+      { q: "В каком слове есть сочетание ЧН?", options: ["ноч_ной", "ноч_", "вещ_", "доч_"], answer: 0 },
+      { q: "Какой знак ставится в конце вопросительного предложения?", options: [".", "!", "?", ","], answer: 2 },
+      { q: "Какое слово является предлогом?", options: ["бежать", "дом", "под", "красивый"], answer: 2 },
+      { q: "Как пишется предлог со словом?", options: ["слитно", "через дефис", "раздельно", "по-разному"], answer: 2 },
+      { q: "В каком слове ударение падает на второй слог?", options: ["ручка", "замок (дворец)", "парта", "солнце"], answer: 1 },
+      { q: "Найди слово с разделительным Ъ:", options: ["под_езд", "вьюга", "семья", "листья"], answer: 0 },
+      { q: "Найди слово с разделительным Ь:", options: ["об_явление", "под_ём", "сем_я", "с_ел"], answer: 2 },
+      { q: "Какое слово обозначает предмет?", options: ["прыгать", "синий", "яблоко", "тихо"], answer: 2 },
+      { q: "Найди синоним к слову «большой»:", options: ["маленький", "огромный", "узкий", "тихий"], answer: 1 },
+      { q: "Найди антоним к слову «день»:", options: ["утро", "вечер", "ночь", "свет"], answer: 2 },
+      { q: "В каком слове все согласные твёрдые?", options: ["луна", "липа", "день", "мяч"], answer: 0 },
+      { q: "В каком слове все согласные мягкие?", options: ["дом", "дети", "кот", "стол"], answer: 1 },
+      { q: "Какая буква не обозначает звука?", options: ["а", "о", "ь", "й"], answer: 2 },
+      { q: "В каком ряду все слова начинаются с гласной буквы?", options: ["арбуз, ослик, игла", "дом, ель, окно", "утка, кот, эхо", "стол, аист, юла"], answer: 0 },
+      { q: "Какое слово нельзя перенести?", options: ["окно", "осень", "книга", "ручка"], answer: 1 }
+    ];
+
+    function generateRussianVariants() {
+      const variants = [];
+      for (let v = 1; v <= 40; v++) {
+        const rng = seededRand(2000 + v * 97);
+        const indices = RUSSIAN_BANK.map((_, i) => i).sort(() => rng() - 0.5);
+        variants.push(indices.slice(0, 10).map(idx => RUSSIAN_BANK[idx]));
+      }
+      return variants;
+    }
+
+    // ===== ЗАГЛУШКИ ДЛЯ ЧАСТИ 2 (Литература и Окружающий мир) =====
+    // Во Второй части сюда будут вставлены полные банки по 40 вариантов
+        // ===== ДАННЫЕ: ЛИТЕРАТУРА (40 вариантов × 10 вопросов) =====
+    // Программа 2 класса: сказки, фольклор, стихи, рассказы, авторы, жанры
+    const LITERATURE_BANK = [
+      { q: "К какому жанру относится произведение «Гуси-лебеди»?", options: ["Русская народная сказка", "Басня", "Стихотворение", "Рассказ"], answer: 0 },
+      { q: "Кто написал «Сказку о рыбаке и рыбке»?", options: ["А. С. Пушкин", "Л. Н. Толстой", "К. И. Чуковский", "С. Я. Маршак"], answer: 0 },
+      { q: "Кого поймал старик неводом в «Сказке о рыбаке и рыбке»?", options: ["Щуку", "Золотую рыбку", "Карася", "Черепаху"], answer: 1 },
+      { q: "Кто автор басен «Стрекоза и Муравей» и «Лебедь, Щука и Рак»?", options: ["И. А. Крылов", "А. Л. Барто", "Н. Н. Носов", "В. В. Бианки"], answer: 0 },
+      { q: "Что делала Стрекоза в басне И. А. Крылова всё лето?", options: ["Строила дом", "Собирала зерно", "Лето красное пропела", "Спала"], answer: 2 },
+      { q: "Кто из героев сказки «Теремок» сломал домик?", options: ["Мышка", "Лягушка", "Лиса", "Медведь"], answer: 3 },
+      { q: "Кого повстречала Машенька, пока добиралась домой, в сказке «Гуси-лебеди»?", options: ["Печку, яблоню и речку", "Волка и лису", "Колобка", "Трёх медведей"], answer: 0 },
+      { q: "Кто автор рассказа «Живая шляпа»?", options: ["Н. Н. Носов", "В. Ю. Драгунский", "К. Д. Ушинский", "М. М. Пришвин"], answer: 0 },
+      { q: "Кто на самом деле сидел под «живой шляпой» в рассказе Н. Н. Носова?", options: ["Ёжик", "Котёнок Васька", "Щенок", "Мышка"], answer: 1 },
+      { q: "Какое произведение является загадкой?", options: ["Сидит дед, во сто шуб одет", "Делу время, потехе час", "В лесу родилась ёлочка", "У лукоморья дуб зелёный"], answer: 0 },
+      { q: "Что такое пословица?", options: ["Короткое мудрое изречение", "История о животных", "Стихотворение о природе", "Длинная сказка"], answer: 0 },
+      { q: "Закончи пословицу: «Без труда не выловишь и ...»", options: ["рыбку из пруда", "птичку из клетки", "грибок из леса", "яблоко с ветки"], answer: 0 },
+      { q: "Закончи пословицу: «Делу время, ...»", options: ["а сну ночь", "потехе час", "а еде минута", "а игре день"], answer: 1 },
+      { q: "Кто написал стихотворение «У лукоморья дуб зелёный...»?", options: ["А. С. Пушкин", "Ф. И. Тютчев", "А. А. Фет", "С. А. Есенин"], answer: 0 },
+      { q: "Какое животное ходило по цепи кругом у лукоморья?", options: ["Кот учёный", "Серый волк", "Бурый медведь", "Лиса"], answer: 0 },
+      { q: "Кто автор сказок «Мойдодыр», «Федорино горе» и «Муха-Цокотуха»?", options: ["К. И. Чуковский", "С. Я. Маршак", "Б. В. Заходер", "Э. Н. Успенский"], answer: 0 },
+      { q: "Что произошло с посудой в сказке «Федорино горе»?", options: ["Она разбилась", "Она сбежала от Федоры", "Её подарили", "Она пропала в лесу"], answer: 1 },
+      { q: "Кто спас Муху-Цокотуху от злого Паука?", options: ["Пчела", "Комарик", "Жук", "Кузнечик"], answer: 1 },
+      { q: "К какому жанру относится произведение «Лиса и журавль»?", options: ["Русская народная сказка", "Стихотворение", "Рассказ", "Потешка"], answer: 0 },
+      { q: "В чём Лиса угощала Журавля в сказке «Лиса и журавль»?", options: ["В кувшине", "На мелкой тарелке", "В стакане", "В кастрюле"], answer: 1 },
+      { q: "В чём Журавль угощал Лису?", options: ["В блюдце", "В высоком кувшине с узким горлышком", "На подносе", "В миске"], answer: 1 },
+      { q: "Кто автор рассказа «Филипок»?", options: ["Л. Н. Толстой", "К. Д. Ушинский", "А. П. Чехов", "В. А. Осеева"], answer: 0 },
+      { q: "Куда очень хотел попасть маленький Филипок?", options: ["В цирк", "В школу", "В магазин", "В лес"], answer: 1 },
+      { q: "Кто автор рассказа «Волшебное слово»?", options: ["В. А. Осеева", "Н. Н. Носов", "В. В. Бианки", "Г. Х. Андерсен"], answer: 0 },
+      { q: "Какое слово оказалось «волшебным» в рассказе В. А. Осеевой?", options: ["Спасибо", "Пожалуйста", "Здравствуйте", "Извините"], answer: 1 },
+      { q: "Кто написал сказку «Красная Шапочка»?", options: ["Шарль Перро", "Г. Х. Андерсен", "Братья Гримм", "А. С. Пушкин"], answer: 0 },
+      { q: "Кто написал сказку «Дюймовочка»?", options: ["Г. Х. Андерсен", "Шарль Перро", "С. Я. Маршак", "К. И. Чуковский"], answer: 0 },
+      { q: "Из какого цветка появилась Дюймовочка?", options: ["Из тюльпана", "Из розы", "Из ромашки", "Из колокольчика"], answer: 0 },
+      { q: "Какая птица спасла Дюймовочку и унесла её в тёплые края?", options: ["Ласточка", "Ворона", "Голубь", "Синица"], answer: 0 },
+      { q: "Кто автор «Сказки о глупом мышонке»?", options: ["С. Я. Маршак", "А. Л. Барто", "К. И. Чуковский", "Е. И. Чарушин"], answer: 0 },
+      { q: "Какой герой в «Сказке о глупом мышонке» пел колыбельную тихо и мягко, но обманул мышонка?", options: ["Утка", "Кошка", "Жаба", "Щука"], answer: 1 },
+      { q: "Как называется короткое смешное стихотворение или песенка для самых маленьких?", options: ["Потешка", "Роман", "Повесть", "Басня"], answer: 0 },
+      { q: "Как называется произведение, написанное специально для быстрого произношения без ошибок?", options: ["Скороговорка", "Сказка", "Загадка", "Рассказ"], answer: 0 },
+      { q: "Кто написал стихотворение «Берёза» («Белая берёза под моим окном...»)?", options: ["С. А. Есенин", "А. С. Пушкин", "Ф. И. Тютчев", "И. С. Никитин"], answer: 0 },
+      { q: "Кто автор сказок о природе «Чей нос лучше?» и «Синичкин календарь»?", options: ["В. В. Бианки", "Н. Н. Носов", "Э. Н. Успенский", "С. В. Михалков"], answer: 0 },
+      { q: "Какое из этих произведений — авторская сказка?", options: ["Золушка", "Колобок", "Репка", "Курочка Ряба"], answer: 0 },
+      { q: "Что значит слово «рифма» в стихотворении?", options: ["Созвучные окончания строк", "Название стихотворения", "Главная мысль", "Имя автора"], answer: 0 },
+      { q: "Кто придумал Крокодила Гену и Чебурашку?", options: ["Э. Н. Успенский", "Н. Н. Носов", "А. Л. Барто", "В. Ю. Драгунский"], answer: 0 },
+      { q: "Как называется главная мысль басни, её урок?", options: ["Мораль", "Завязка", "Эпитет", "Рифма"], answer: 0 },
+      { q: "Кого в рассказе «Котёнок» Л. Н. Толстого спас мальчик Вася от собак?", options: ["Щенка", "Котёнка", "Воробья", "Кролика"], answer: 1 }
+    ];
+
+    function generateLiteratureVariants() {
+      const variants = [];
+      for (let v = 1; v <= 40; v++) {
+        const rng = seededRand(3000 + v * 89);
+        const indices = LITERATURE_BANK.map((_, i) => i).sort(() => rng() - 0.5);
+        variants.push(indices.slice(0, 10).map(idx => LITERATURE_BANK[idx]));
+      }
+      return variants;
+    }
+
+    // ===== ДАННЫЕ: ОКРУЖАЮЩИЙ МИР (40 вариантов × 10 вопросов) =====
+    // Программа 2 класса: природа, животные, растения, безопасность, страна, ориентирование
+    const WORLD_BANK = [
+      { q: "Что относится к неживой природе?", options: ["Дерево", "Солнце", "Птица", "Гриб"], answer: 1 },
+      { q: "Что относится к живой природе?", options: ["Камень", "Вода", "Заяц", "Ветер"], answer: 2 },
+      { q: "Какое явление НЕ относится к живой природе?", options: ["Рост дерева", "Полёт ласточки", "Таяние снега", "Цветение яблони"], answer: 2 },
+      { q: "Какой прибор помогает определить стороны горизонта?", options: ["Термометр", "Компас", "Линейка", "Весы"], answer: 1 },
+      { q: "На какую сторону света всегда указывает синий конец стрелки компаса?", options: ["Юг", "Север", "Восток", "Запад"], answer: 1 },
+      { q: "На какую сторону света указывает красный конец стрелки компаса?", options: ["Север", "Юг", "Восток", "Запад"], answer: 1 },
+      { q: "Сколько основных сторон горизонта существует?", options: ["2", "4", "6", "8"], answer: 1 },
+      { q: "Назови столицу России:", options: ["Санкт-Петербург", "Казань", "Москва", "Новосибирск"], answer: 2 },
+      { q: "Как называется наш ближайший к Земле источник тепла и света?", options: ["Луна", "Солнце", "Юпитер", "Полярная звезда"], answer: 1 },
+      { q: "Сколько планет в Солнечной системе?", options: ["7", "8", "9", "10"], answer: 1 },
+      { q: "Какая группа животных имеет 6 ног (3 пары)?", options: ["Пауки", "Насекомые", "Рыбы", "Звери"], answer: 1 },
+      { q: "Какое животное относится к млекопитающим (зверям)?", options: ["Лягушка", "Дельфин", "Крокодил", "Страус"], answer: 1 },
+      { q: "Чем покрыто тело птиц?", options: ["Шерстью", "Перьями", "Чешуёй", "Панцирем"], answer: 1 },
+      { q: "Чем покрыто тело рыб?", options: ["Перьями", "Шерстью", "Чешуёй", "Слизью без чешуи"], answer: 2 },
+      { q: "Какой гриб является ядовитым?", options: ["Белый гриб", "Бледная поганка", "Лисичка", "Подосиновик"], answer: 1 },
+      { q: "Какой гриб НЕльзя класть в корзинку?", options: ["Опёнок", "Маслёнок", "Мухомор", "Сыроежка"], answer: 2 },
+      { q: "Какое дерево является хвойным?", options: ["Берёза", "Сосна", "Дуб", "Клён"], answer: 1 },
+      { q: "Какое дерево является лиственным?", options: ["Ель", "Лиственница", "Берёза", "Пихта"], answer: 2 },
+      { q: "Какое хвойное дерево сбрасывает хвоинки на зиму?", options: ["Ель", "Сосна", "Лиственница", "Кедр"], answer: 2 },
+      { q: "Какая птица улетает осенью в тёплые края (перелётная)?", options: ["Воробей", "Ласточка", "Синица", "Голубь"], answer: 1 },
+      { q: "Какая птица остаётся зимовать (оседлая)?", options: ["Скворец", "Грач", "Воробей", "Соловей"], answer: 2 },
+      { q: "Какой номер телефона вызова пожарных с мобильного?", options: ["101", "102", "103", "104"], answer: 0 },
+      { q: "Какой номер телефона вызова полиции с мобильного?", options: ["101", "102", "103", "104"], answer: 1 },
+      { q: "Какой номер телефона скорой медицинской помощи?", options: ["101", "102", "103", "104"], answer: 2 },
+      { q: "Какой единый номер вызова экстренных служб?", options: ["100", "112", "900", "010"], answer: 1 },
+      { q: "На какой сигнал светофора можно переходить дорогу пешеходу?", options: ["Красный", "Жёлтый", "Зелёный", "Мигающий красный"], answer: 2 },
+      { q: "Как называется книга, в которую занесены редкие и исчезающие виды?", options: ["Зелёная книга", "Красная книга", "Синяя книга", "Белая книга"], answer: 1 },
+      { q: "Что образуется из воды при температуре 0 °C и ниже?", options: ["Пар", "Лёд", "Дождь", "Роса"], answer: 1 },
+      { q: "При какой температуре кипит вода?", options: ["50 °C", "80 °C", "100 °C", "120 °C"], answer: 2 },
+      { q: "Какое время года наступает после зимы?", options: ["Лето", "Осень", "Весна", "Снова зима"], answer: 2 },
+      { q: "Какое растение является культурным (его выращивает человек)?", options: ["Одуванчик", "Пшеница", "Репейник", "Крапива"], answer: 1 },
+      { q: "Какое растение относится к дикорастущим?", options: ["Яблоня", "Помидор", "Одуванчик", "Капуста"], answer: 2 },
+      { q: "Как называется модель земного шара?", options: ["Карта", "Глобус", "Атлас", "Компас"], answer: 1 },
+      { q: "Сколько материков на планете Земля?", options: ["4", "5", "6", "7"], answer: 2 },
+      { q: "Какая отрасль экономики выращивает овощи, зерно и скот?", options: ["Промышленность", "Сельское хозяйство", "Торговля", "Транспорт"], answer: 1 },
+      { q: "Какая профессия связана с лечением людей?", options: ["Учитель", "Врач", "Повар", "Водитель"], answer: 1 },
+      { q: "Из какого материала делают обычные оконные стёкла?", options: ["Глина", "Песок", "Дерево", "Шерсть"], answer: 1 },
+      { q: "Что нужно делать перед едой обязательно?", options: ["Смотреть телевизор", "Мыть руки с мылом", "Бегать", "Читать"], answer: 1 },
+      { q: "Сколько раз в день нужно чистить зубы?", options: ["1 раз в неделю", "2 раза в день", "Только вечером", "1 раз в месяц"], answer: 1 },
+      { q: "Как называется самый первый месяц зимы?", options: ["Январь", "Февраль", "Декабрь", "Ноябрь"], answer: 2 }
+    ];
+
+    function generateWorldVariants() {
+      const variants = [];
+      for (let v = 1; v <= 40; v++) {
+        const rng = seededRand(4000 + v * 61);
+        const indices = WORLD_BANK.map((_, i) => i).sort(() => rng() - 0.5);
+        variants.push(indices.slice(0, 10).map(idx => WORLD_BANK[idx]));
+      }
+      return variants;
+    }
+
+    let LITERATURE_DATA = generateLiteratureVariants();
+    let WORLD_DATA = generateWorldVariants();
+
+
+    const DATA = {
+      math: generateMathVariants(),
+      russian: generateRussianVariants(),
+      literature: LITERATURE_DATA,
+      world: WORLD_DATA
+    };
+
+    // ===== СОСТОЯНИЕ ТЕКУЩЕГО ТЕСТА =====
+    let currentSubject = null;
+    let currentVariantIdx = null; // 0..39
+    let activeQuestions = [];     // массив вопросов для текущего прохождения (10 или только ошибки)
+    let activeOriginalIndices = []; // индексы в исходном варианте
+    let currentQuestionPos = 0;
+    let userAnswers = [];         // массив { originalIdx, isCorrect }
+    let fullVariantResults = [];  // хранит 10 bool результатов всего варианта
+    let isRetryMode = false;
+    let answerLocked = false;
+
+    // ===== НАВИГАЦИЯ ПО ЭКРАНАМ =====
+    function showScreen(name) {
+      ["menu", "variants", "quiz", "stats"].forEach(s => {
+        document.getElementById("screen-" + s).classList.toggle("hidden", s !== name);
+      });
+    }
+
+    function openSubject(subject) {
+      currentSubject = subject;
+      const list = DATA[subject];
+      document.getElementById("variants-title").textContent = SUBJECT_NAMES[subject];
+      const grid = document.getElementById("variants-grid");
+      grid.innerHTML = "";
+
+      if (!list || list.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1; color:#6B7280; padding:12px 0;">
+          Тесты для предмета «${SUBJECT_NAMES[subject]}» будут добавлены во Второй части.
+        </p>`;
+        showScreen("variants");
+        return;
+      }
+
+      const stats = loadStats();
+      for (let i = 0; i < list.length; i++) {
+        const key = `${subject}_${i}`;
+        const best = stats.best[key];
+        const btn = document.createElement("button");
+        btn.className = "variant-btn";
+        let scoreHtml = `<span class="variant-score">не пройден</span>`;
+        if (best) {
+          if (best.percent > 80) btn.classList.add("passed");
+          else btn.classList.add("failed");
+          scoreHtml = `<span class="variant-score">${best.correct}/10 (${best.percent}%)</span>`;
+        }
+        btn.innerHTML = `Вариант ${i + 1}${scoreHtml}`;
+        btn.onclick = () => startVariant(subject, i);
+        grid.appendChild(btn);
+      }
+      showScreen("variants");
+    }
+
+    function startVariant(subject, variantIdx) {
+      currentSubject = subject;
+      currentVariantIdx = variantIdx;
+      isRetryMode = false;
+      const questions = DATA[subject][variantIdx];
+      activeQuestions = questions.slice();
+      activeOriginalIndices = questions.map((_, i) => i);
+      fullVariantResults = new Array(questions.length).fill(false);
+      currentQuestionPos = 0;
+      userAnswers = [];
+      answerLocked = false;
+
+      document.getElementById("quiz-title").textContent =
+        `${SUBJECT_NAMES[subject]} • Вариант ${variantIdx + 1}`;
+      showScreen("quiz");
+      renderQuestion();
+    }
+
+    function startRetryWrong() {
+      document.getElementById("result-modal").classList.add("hidden");
+      const allQuestions = DATA[currentSubject][currentVariantIdx];
+      const wrongIndices = [];
+      fullVariantResults.forEach((ok, idx) => {
+        if (!ok) wrongIndices.push(idx);
+      });
+      if (wrongIndices.length === 0) return;
+
+      isRetryMode = true;
+      activeOriginalIndices = wrongIndices;
+      activeQuestions = wrongIndices.map(idx => allQuestions[idx]);
+      currentQuestionPos = 0;
+      userAnswers = [];
+      answerLocked = false;
+
+      document.getElementById("quiz-title").textContent =
+        `${SUBJECT_NAMES[currentSubject]} • Вариант ${currentVariantIdx + 1} (Повтор ошибок)`;
+      showScreen("quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const qObj = activeQuestions[currentQuestionPos];
+      const total = activeQuestions.length;
+      document.getElementById("question-meta").textContent =
+        `Вопрос ${currentQuestionPos + 1} из ${total}`;
+      document.getElementById("progress-bar").style.width =
+        `${((currentQuestionPos) / total) * 100}%`;
+      document.getElementById("question-text").textContent = qObj.q;
+
+      const listEl = document.getElementById("options-list");
+      listEl.innerHTML = "";
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = optText;
+        btn.onclick = () => selectAnswer(idx, btn);
+        listEl.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIdx, btnEl) {
+      if (answerLocked) return;
+      answerLocked = true;
+
+      const qObj = activeQuestions[currentQuestionPos];
+      const origIdx = activeOriginalIndices[currentQuestionPos];
+      const isCorrect = selectedIdx === qObj.answer;
+
+      fullVariantResults[origIdx] = isCorrect;
+      userAnswers.push({ originalIdx: origIdx, isCorrect });
+
+      const allBtns = document.querySelectorAll(".option-btn");
+      if (isCorrect) {
+        btnEl.classList.add("selected-correct");
+      } else {
+        btnEl.classList.add("selected-wrong");
+        if (allBtns[qObj.answer]) {
+          allBtns[qObj.answer].classList.add("selected-correct");
+        }
+      }
+
+      setTimeout(() => {
+        currentQuestionPos++;
+        answerLocked = false;
+        if (currentQuestionPos < activeQuestions.length) {
+          renderQuestion();
+        } else {
+          finishQuiz();
+        }
+      }, 550);
+    }
+
+    function finishQuiz() {
+      document.getElementById("progress-bar").style.width = "100%";
+      const total = fullVariantResults.length;
+      const correct = fullVariantResults.filter(Boolean).length;
+      const wrong = total - correct;
+      const percent = Math.round((correct / total) * 100);
+      const passed = percent > 80; // строго более 80% (9 или 10 из 10)
+
+      // Сохранение статистики
+      const stats = loadStats();
+      const key = `${currentSubject}_${currentVariantIdx}`;
+      const prev = stats.best[key];
+      if (!prev || correct >= prev.correct) {
+        stats.best[key] = { correct, wrong, percent, passed };
+      }
+      stats.history.unshift({
+        date: new Date().toLocaleString("ru-RU"),
+        subject: SUBJECT_NAMES[currentSubject],
+        variant: currentVariantIdx + 1,
+        correct,
+        total,
+        percent,
+        passed
+      });
+      if (stats.history.length > 50) stats.history.pop();
+      saveStats(stats);
+
+      // Показываем модальное окно
+      const statusEl = document.getElementById("modal-status");
+      statusEl.textContent = passed ? "Сдал!" : "Не сдал";
+      statusEl.className = "modal-status " + (passed ? "pass" : "fail");
+
+      document.getElementById("result-details").innerHTML = `
+        Правильных ответов: <b>${correct}</b> из ${total}<br>
+        Неправильных ответов: <b>${wrong}</b><br>
+        Результат: <b>${percent}%</b> (нужно более 80%)
+      `;
+
+      const retryBtn = document.getElementById("btn-retry-wrong");
+      retryBtn.classList.toggle("hidden", wrong === 0);
+
+      const tgStatus = document.getElementById("tg-status");
+      if (passed) {
+        tgStatus.textContent = "Отправка уведомления в Telegram...";
+        sendTelegramResult(SUBJECT_NAMES[currentSubject], currentVariantIdx + 1, correct, total, percent)
+          .then(ok => {
+            tgStatus.textContent = ok
+              ? "Сообщение успешно отправлено в Telegram!"
+              : "Не удалось отправить в Telegram (проверьте интернет или /start у бота).";
+          });
+      } else {
+        tgStatus.textContent = "";
+      }
+
+      document.getElementById("result-modal").classList.remove("hidden");
+    }
+
+    async function sendTelegramResult(subjectName, variantNum, correct, total, percent) {
+      const text =
+        `✅ Тест сдан!\n` +
+        `Предмет: ${subjectName}\n` +
+        `Вариант: ${variantNum}\n` +
+        `Результат: ${correct}/${total} (${percent}%)\n` +
+        `Время: ${new Date().toLocaleString("ru-RU")}`;
+      try {
+        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text
+          })
+        });
+        const data = await resp.json();
+        return Boolean(data && data.ok);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function closeModalAndBack() {
+      document.getElementById("result-modal").classList.add("hidden");
+      openSubject(currentSubject);
+    }
+
+    function exitQuiz() {
+      openSubject(currentSubject);
+    }
+
+    // ===== ЭКРАН СТАТИСТИКИ =====
+    function openStats() {
+      const stats = loadStats();
+      const summaryEl = document.getElementById("stats-summary");
+      summaryEl.innerHTML = "";
+
+      Object.keys(SUBJECT_NAMES).forEach(subj => {
+        let passedCount = 0;
+        let attempted = 0;
+        for (let i = 0; i < 40; i++) {
+          const b = stats.best[`${subj}_${i}`];
+          if (b) {
+            attempted++;
+            if (b.passed) passedCount++;
+          }
+        }
+        const box = document.createElement("div");
+        box.className = "stat-box";
+        box.innerHTML = `
+          <div class="label">${SUBJECT_NAMES[subj]}</div>
+          <div class="val">${passedCount} / 40</div>
+          <div class="label" style="margin-top:4px; margin-bottom:0;">попыток: ${attempted}</div>
+        `;
+        summaryEl.appendChild(box);
+      });
+
+      const tbody = document.getElementById("stats-history");
+      tbody.innerHTML = "";
+      if (stats.history.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:#6B7280; text-align:center;">История пока пуста</td></tr>`;
+      } else {
+        stats.history.slice(0, 20).forEach(h => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${h.date}</td>
+            <td>${h.subject}</td>
+            <td>№${h.variant}</td>
+            <td>${h.correct}/${h.total} (${h.percent}%)</td>
+            <td><span class="badge ${h.passed ? "badge-pass" : "badge-fail"}">${h.passed ? "Сдал" : "Не сдал"}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+      showScreen("stats");
+    }
+
+    function clearStats() {
+      if (confirm("Сбросить всю статистику прохождения тестов?")) {
+        saveStats({ best: {}, history: [] });
+        openStats();
+      }
+    }
+  </script>
+</body>
+</html>
